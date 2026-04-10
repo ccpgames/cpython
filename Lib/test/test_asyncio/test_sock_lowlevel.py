@@ -2,6 +2,7 @@ import socket
 import asyncio
 import sys
 import unittest
+import os
 
 from asyncio import proactor_events
 from itertools import cycle, islice
@@ -556,6 +557,12 @@ if sys.platform == 'win32':
             return asyncio.SelectorEventLoop()
 
 
+    @unittest.skipIf(
+        os.getenv("TEAMCITY_VERSION"),
+        "Tests assume WSARecvFrom will always report ERROR_PORT_UNREACHABLE when the socket "
+        "used for the receive was previously used to send to an address that is not listening. "
+        "This is not the case on our build agents, so the first receive after sending to an address "
+        "that wasn't listening would hang forever.")
     class ProactorEventLoopTests(BaseSockTestsMixin,
                                  test_utils.TestCase):
 

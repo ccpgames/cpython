@@ -173,6 +173,7 @@ echo on
  /p:IncludeCTypes=%IncludeCTypes%^
  /p:IncludeSSL=%IncludeSSL% /p:IncludeTkinter=%IncludeTkinter%^
  /p:UseTestMarker=%UseTestMarker% %GITProperty%^
+ /p:PlatformToolset=v141 /p:WindowsTargetPlatformVersion=10.0.17763.0^
  %1 %2 %3 %4 %5 %6 %7 %8 %9
 
 @echo off
